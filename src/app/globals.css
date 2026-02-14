@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Deep Space Theme - Dark Mode Default */
+    --background: 0 0% 0%;
+    --foreground: 240 20% 98%;
+    
+    --card: 0 0% 5%;
+    --card-foreground: 240 20% 98%;
+    
+    --popover: 0 0% 5%;
+    --popover-foreground: 240 20% 98%;
+    
+    --primary: 276 87% 37%;
+    --primary-foreground: 240 20% 98%;
+    
+    --secondary: 225 73% 57%;
+    --secondary-foreground: 240 20% 98%;
+    
+    --muted: 220 13% 18%;
+    --muted-foreground: 220 9% 60%;
+    
+    --accent: 276 87% 37%;
+    --accent-foreground: 240 20% 98%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 240 20% 98%;
+    
+    --border: 220 13% 20%;
+    --input: 220 13% 20%;
+    --ring: 276 87% 37%;
+    
+    --radius: 0.75rem;
+    
+    /* Custom Space Colors */
+    --cosmic-purple: 276 87% 37%;
+    --stellar-blue: 225 73% 57%;
+    --supernova-gold: 51 100% 50%;
+    --nebula-blue: 210 100% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-color: #000000;
+    min-height: 100vh;
+  }
+  
+  /* Custom scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #0D0D0D;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #45567D;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6A0DAD;
+  }
+  
+  /* Selection color */
+  ::selection {
+    background: rgba(106, 13, 173, 0.4);
+    color: #F8F8FF;
+  }
+}
+
+@layer components {
+  /* Glass morphism effect */
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-xl border border-white/5;
+  }
+  
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cosmic-purple to-stellar-blue;
+  }
+  
+  .gradient-text-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-supernova-gold to-supernova-amber;
+  }
+  
+  /* Glow effects */
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(106, 13, 173, 0.5), 0 0 40px rgba(106, 13, 173, 0.2);
+  }
+  
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(65, 105, 225, 0.5), 0 0 40px rgba(65, 105, 225, 0.2);
+  }
+  
+  .glow-gold {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.2);
+  }
+  
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+  
+  .card-hover:hover {
+    @apply transform -translate-y-1;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(106, 13, 173, 0.2);
+  }
+  
+  /* Star field background */
+  .star-field {
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, #F8F8FF, transparent),
+      radial-gradient(2px 2px at 40px 70px, rgba(248, 248, 255, 0.8), transparent),
+      radial-gradient(1px 1px at 90px 40px, #F8F8FF, transparent),
+      radial-gradient(2px 2px at 160px 120px, rgba(248, 248, 255, 0.6), transparent),
+      radial-gradient(1px 1px at 230px 80px, #F8F8FF, transparent),
+      radial-gradient(2px 2px at 300px 150px, rgba(248, 248, 255, 0.7), transparent),
+      radial-gradient(1px 1px at 370px 60px, #F8F8FF, transparent),
+      radial-gradient(2px 2px at 450px 200px, rgba(248, 248, 255, 0.5), transparent);
+    background-size: 500px 300px;
+    background-color: #000000;
+  }
+  
+  /* Animated star field */
+  .star-field-animated {
+    animation: starFieldMove 60s linear infinite;
+  }
+  
+  @keyframes starFieldMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 500px 300px; }
+  }
+  
+  /* Navigation link styles */
+  .nav-link {
+    @apply relative px-4 py-2 text-ghost-white/80 hover:text-ghost-white transition-colors duration-200;
+  }
+  
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-1/2 w-0 h-0.5 bg-cosmic-purple transition-all duration-300;
+    transform: translateX(-50%);
+  }
+  
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply w-full;
+  }
+  
+  .nav-link.active {
+    @apply text-ghost-white;
+  }
+  
+  /* Button variants */
+  .btn-cosmic {
+    @apply bg-gradient-to-r from-cosmic-purple to-cosmic-violet text-white px-6 py-2 rounded-lg font-medium;
+    @apply hover:shadow-glow-purple transition-all duration-300 hover:scale-105;
+  }
+  
+  .btn-stellar {
+    @apply bg-gradient-to-r from-stellar-blue to-stellar-cyan text-white px-6 py-2 rounded-lg font-medium;
+    @apply hover:shadow-glow-blue transition-all duration-300 hover:scale-105;
+  }
+  
+  .btn-outline {
+    @apply border border-cosmic-purple/50 text-ghost-white px-6 py-2 rounded-lg font-medium;
+    @apply hover:bg-cosmic-purple/20 hover:border-cosmic-purple transition-all duration-300;
+  }
+  
+  /* Feature card */
+  .feature-card {
+    @apply glass rounded-xl p-6 card-hover cursor-pointer;
+    @apply border border-white/5 hover:border-cosmic-purple/30;
+  }
+  
+  /* Data table styles */
+  .data-table {
+    @apply w-full text-sm;
+  }
+  
+  .data-table th {
+    @apply px-4 py-3 text-left font-mono text-ghost-white/60 border-b border-white/10 bg-white/5;
+  }
+  
+  .data-table td {
+    @apply px-4 py-3 font-mono text-ghost-white border-b border-white/5;
+  }
+  
+  .data-table tr:hover td {
+    @apply bg-white/5;
+  }
+  
+  /* Input styles */
+  .input-cosmic {
+    @apply w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg;
+    @apply text-ghost-white placeholder:text-ghost-white/40;
+    @apply focus:outline-none focus:border-cosmic-purple/50 focus:ring-1 focus:ring-cosmic-purple/30;
+    @apply transition-all duration-200;
+  }
+  
+  /* Sidebar styles */
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-ghost-white/70;
+    @apply hover:bg-white/5 hover:text-ghost-white transition-all duration-200;
+  }
+  
+  .sidebar-item.active {
+    @apply bg-cosmic-purple/20 text-ghost-white border-l-2 border-cosmic-purple;
+  }
+  
+  /* Loading spinner */
+  .spinner-orbit {
+    @apply w-8 h-8 border-2 border-cosmic-purple/30 border-t-cosmic-purple rounded-full;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  /* Tooltip */
+  .tooltip {
+    @apply absolute z-50 px-3 py-2 text-sm bg-background-charcoal text-ghost-white rounded-lg;
+    @apply shadow-lg border border-white/10 opacity-0 pointer-events-none;
+    @apply transition-opacity duration-200;
+  }
+  
+  .tooltip.visible {
+    @apply opacity-100 pointer-events-auto;
+  }
+}
+
+@layer utilities {
+  /* Text shadow for headings */
+  .text-glow {
+    text-shadow: 0 0 20px rgba(106, 13, 173, 0.5);
+  }
+  
+  .text-glow-gold {
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  }
+  
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Aspect ratios for charts */
+  .aspect-sky-chart {
+    aspect-ratio: 16 / 9;
+  }
+  
+  .aspect-square-chart {
+    aspect-ratio: 1 / 1;
+  }
+}
